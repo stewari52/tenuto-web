@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth antialiased;
+    text-rendering: optimizeLegibility;
+    font-size: 16px;
+  }
+
+  body {
+    @apply bg-canvas-white text-studio-black font-sans overflow-x-hidden selection:bg-direction-red selection:text-canvas-white;
+  }
+
+  /* Typography System - Frame and Flow */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-sans tracking-tight;
+    font-feature-settings: "kern" on, "liga" on;
+  }
+
+  p {
+    @apply font-sans leading-relaxed;
+    font-feature-settings: "kern" on, "liga" on;
+  }
+
+  .font-mono {
+    font-feature-settings: "tnum" on, "zero" on;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-canvas-white;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-studio-black/20 hover:bg-studio-black/40 rounded-full transition-colors duration-300;
+}
+
+/* Utility Animations */
+.reveal-text {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  /* Luxury easing */
+}
+
+.reveal-text.visible {
+  clip-path: inset(0 0 0 0);
+}
+
+/* CSS Custom Properties - Luxury System */
+:root {
+  --studio-black: #0A0A0A;
+  --canvas-white: #FAFAF7;
+  --direction-red: #8B5A3C;
+  --shadow-base: rgba(10, 10, 10, 0.12);
+  --shadow-elevated: rgba(10, 10, 10, 0.2);
+  --spacing-base: 8px;
+  --transition-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Texture Overlay - Refined */
+.texture-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  mix-blend-mode: overlay;
+  opacity: 0.02;
+  /* Subtle grain - barely perceptible */
+}
+
+/* Depth Shadow System */
+.depth-1 {
+  box-shadow: 0 1px 2px rgba(10, 10, 10, 0.08);
+}
+
+.depth-2 {
+  box-shadow: 0 2px 8px rgba(10, 10, 10, 0.12);
+}
+
+.depth-3 {
+  box-shadow: 0 4px 16px rgba(10, 10, 10, 0.16);
+}
+
+.depth-4 {
+  box-shadow: 0 8px 24px rgba(10, 10, 10, 0.2);
+}
+
+/* Luxury Button Styles */
+.btn-primary-luxury {
+  @apply px-8 py-4 bg-direction-red text-canvas-white font-sans font-medium text-base tracking-wide;
+  transition: all 0.3s var(--transition-luxury);
+  box-shadow: 0 4px 16px rgba(139, 90, 60, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary-luxury::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s var(--transition-luxury);
+}
+
+.btn-primary-luxury:hover {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 8px 24px rgba(139, 90, 60, 0.3);
+}
+
+.btn-primary-luxury:hover::before {
+  left: 100%;
+}
+
+.btn-secondary-luxury {
+  @apply px-8 py-4 border border-studio-black/20 text-studio-black font-sans font-medium text-base tracking-wide;
+  transition: all 0.3s var(--transition-luxury);
+  background: transparent;
+}
+
+.btn-secondary-luxury:hover {
+  border-color: var(--studio-black);
+  transform: translateY(-1px) scale(1.01);
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Lenis Specific */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
