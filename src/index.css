@@ -12,7 +12,8 @@
   }
 
   body {
-    @apply bg-canvas-white text-studio-black font-sans overflow-x-hidden selection:bg-direction-red selection:text-canvas-white;
+    /* Updated to 'Analogue Warmth' palette defaults */
+    @apply bg-tenuto-black text-tenuto-white font-sans overflow-x-hidden selection:bg-tenuto-accent selection:text-tenuto-black;
   }
 
   /* Typography System - Frame and Flow */
@@ -42,33 +43,21 @@
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-canvas-white;
+  @apply bg-tenuto-black;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-studio-black/20 hover:bg-studio-black/40 rounded-full transition-colors duration-300;
+  @apply bg-tenuto-white/20 hover:bg-tenuto-white/40 rounded-full transition-colors duration-300;
 }
 
 /* Utility Animations */
 .reveal-text {
   clip-path: inset(0 0 100% 0);
   transition: clip-path 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-  /* Luxury easing */
 }
 
 .reveal-text.visible {
   clip-path: inset(0 0 0 0);
-}
-
-/* CSS Custom Properties - Luxury System */
-:root {
-  --studio-black: #0A0A0A;
-  --canvas-white: #FAFAF7;
-  --direction-red: #8B5A3C;
-  --shadow-base: rgba(10, 10, 10, 0.12);
-  --shadow-elevated: rgba(10, 10, 10, 0.2);
-  --spacing-base: 8px;
-  --transition-luxury: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Texture Overlay - Refined */
@@ -83,29 +72,42 @@
   z-index: 9999;
   mix-blend-mode: overlay;
   opacity: 0.02;
-  /* Subtle grain - barely perceptible */
+}
+
+/* CSS Custom Properties - Luxury System */
+:root {
+  /* Updated to True Analogue Hex Codes */
+  --studio-black: #231F1E;
+  --canvas-white: #E6DFD6;
+  /* Vintage Parchment */
+  --direction-red: #8B5A3C;
+  --tenuto-accent: #C6A992;
+  --shadow-base: rgba(35, 31, 30, 0.12);
+  --shadow-elevated: rgba(35, 31, 30, 0.2);
+  --spacing-base: 8px;
+  --transition-luxury: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Depth Shadow System */
 .depth-1 {
-  box-shadow: 0 1px 2px rgba(10, 10, 10, 0.08);
+  box-shadow: 0 1px 2px rgba(35, 31, 30, 0.08);
 }
 
 .depth-2 {
-  box-shadow: 0 2px 8px rgba(10, 10, 10, 0.12);
+  box-shadow: 0 2px 8px rgba(35, 31, 30, 0.12);
 }
 
 .depth-3 {
-  box-shadow: 0 4px 16px rgba(10, 10, 10, 0.16);
+  box-shadow: 0 4px 16px rgba(35, 31, 30, 0.16);
 }
 
 .depth-4 {
-  box-shadow: 0 8px 24px rgba(10, 10, 10, 0.2);
+  box-shadow: 0 8px 24px rgba(35, 31, 30, 0.2);
 }
 
 /* Luxury Button Styles */
 .btn-primary-luxury {
-  @apply px-8 py-4 bg-direction-red text-canvas-white font-sans font-medium text-base tracking-wide;
+  @apply px-8 py-4 bg-tenuto-accent text-tenuto-black font-sans font-medium text-base tracking-wide;
   transition: all 0.3s var(--transition-luxury);
   box-shadow: 0 4px 16px rgba(139, 90, 60, 0.2);
   position: relative;
@@ -133,18 +135,20 @@
 }
 
 .btn-secondary-luxury {
-  @apply px-8 py-4 border border-studio-black/20 text-studio-black font-sans font-medium text-base tracking-wide;
+  @apply px-8 py-4 border border-tenuto-white/20 text-tenuto-white font-sans font-medium text-base tracking-wide;
   transition: all 0.3s var(--transition-luxury);
   background: transparent;
 }
 
 .btn-secondary-luxury:hover {
-  border-color: var(--studio-black);
+  border-color: var(--canvas-white);
+  /* Reference variable */
   transform: translateY(-1px) scale(1.01);
 }
 
 /* Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -154,7 +158,6 @@
   }
 }
 
-/* Lenis Specific */
 html.lenis {
   height: auto;
 }

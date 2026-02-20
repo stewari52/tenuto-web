@@ -1,3 +1,4 @@
+
 /** @type {import('tailwindcss').Config} */
 export default {
     content: [
@@ -7,14 +8,22 @@ export default {
     theme: {
         extend: {
             colors: {
-                'studio-black': '#0A0A0A', // Studio Black - deep blue-black with subtle warmth
-                'canvas-white': '#FAFAF7', // Canvas White - warm off-white
-                'direction-red': '#8B5A3C', // Direction Red - muted earthy red with brown undertones
-                'process-blue': '#6B7A8A', // Process Blue - desaturated medium blue
-                'completion-green': '#7A8B7A', // Completion Green - deep desaturated sage green
-                'tenuto-black': '#0A0A0A', // Alias for Studio Black
-                'tenuto-white': '#FAFAF7', // Alias for Canvas White
-                'tenuto-accent': '#8B5A3C', // Alias for Direction Red
+                // TRUE Analogue Warmth Palette (Visibly Warm)
+                // Replacing 'studio-black' (#1C1917) with Deep Espresso (#231F1E)
+                // Replacing 'tenuto-white' (#E7E5E4) with Vintage Parchment (#E6DFD6)
+
+                'studio-black': '#231F1E',
+                'studio-surface': '#2E2927',
+                'studio-text': '#E6DFD6',
+                'studio-subtext': '#A8A29E',
+                'studio-accent': '#C6A992',
+
+                // Mapping to Semantic Names
+                'tenuto-black': '#231F1E', // Visibly warm black
+                'tenuto-surface': '#2E2927', // Lighter warm surface
+                'tenuto-white': '#E6DFD6', // Creamy parchment
+                'tenuto-gray': '#9D968E', // Warm gray
+                'tenuto-accent': '#C6A992', // Muted copper
             },
             fontFamily: {
                 sans: ['Inter', 'sans-serif'],
